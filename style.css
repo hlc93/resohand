@@ -1,0 +1,246 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #160e0a;
+  color: #e6dfd5;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+#ui-container {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100vw - 24px);
+  z-index: 10;
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  gap: 10px;
+  background: rgba(20, 16, 15, 0.65);
+  padding: 7px 12px;
+  border-radius: 30px;
+  border: 1px solid rgba(230, 223, 213, 0.15);
+  backdrop-filter: blur(10px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+#ui-container.is-hidden {
+  opacity: 0;
+  transform: translate(-50%, -14px);
+  pointer-events: none;
+}
+
+.ui-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+#performance-controls {
+  flex-wrap: nowrap;
+  gap: 6px;
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+#performance-controls .ui-group {
+  gap: 5px;
+}
+
+#post-performance-controls {
+  gap: 10px;
+}
+
+select, input, button {
+  background: rgba(230, 223, 213, 0.1);
+  border: 1px solid rgba(230, 223, 213, 0.2);
+  color: #e6dfd5;
+  padding: 5px 9px;
+  border-radius: 16px;
+  cursor: pointer;
+  font-size: 11px;
+  transition: all 0.25s ease;
+}
+
+select:hover, input:hover, button:hover {
+  background: rgba(230, 223, 213, 0.25);
+  border-color: rgba(230, 223, 213, 0.5);
+}
+
+select option,
+input {
+  background-color: #1a1614;
+  color: #e6dfd5;
+}
+
+select {
+  color-scheme: dark;
+  accent-color: #bd8a58;
+}
+
+select option:checked {
+  background: #765538 linear-gradient(0deg, #765538 0%, #765538 100%);
+  color: #fff3e3;
+}
+
+select:focus-visible {
+  outline: 2px solid rgba(205, 157, 105, 0.75);
+  outline-offset: 2px;
+}
+
+input[type="number"] {
+  width: 76px;
+  cursor: text;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+canvas {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.tutorial-trigger {
+  background: rgba(15, 17, 26, 0.72);
+  border-color: rgba(230, 223, 213, 0.24);
+  backdrop-filter: blur(8px);
+}
+
+#canvas-record-button.is-recording {
+  border-color: rgba(255, 105, 105, 0.75);
+  background: rgba(180, 45, 45, 0.45);
+}
+
+#canvas-recording-status {
+  align-self: center;
+  color: rgba(230, 223, 213, 0.78);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.tutorial-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(4, 6, 12, 0.68);
+  backdrop-filter: blur(8px);
+}
+
+.tutorial-dialog {
+  width: min(520px, 100%);
+  padding: 26px 30px 24px;
+  border: 1px solid rgba(220, 230, 255, 0.2);
+  border-radius: 22px;
+  background: linear-gradient(145deg, rgba(28, 32, 48, 0.96), rgba(13, 16, 27, 0.97));
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.48);
+  color: #eeeaf1;
+}
+
+.tutorial-header,
+.tutorial-footer,
+.tutorial-progress {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tutorial-header {
+  color: rgba(238, 234, 241, 0.72);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+}
+
+.tutorial-close {
+  padding: 5px 11px;
+}
+
+.tutorial-progress {
+  gap: 12px;
+  margin: 24px 0 22px;
+  color: rgba(238, 234, 241, 0.62);
+  font-size: 12px;
+}
+
+.tutorial-progress-track {
+  height: 3px;
+  flex: 1;
+  overflow: hidden;
+  border-radius: 3px;
+  background: rgba(238, 234, 241, 0.14);
+}
+
+.tutorial-progress-fill {
+  width: 20%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #70d7d2, #edc36a);
+  transition: width 0.25s ease;
+}
+
+.tutorial-dialog h2 {
+  margin-bottom: 12px;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.tutorial-dialog p {
+  min-height: 76px;
+  color: rgba(238, 234, 241, 0.78);
+  font-size: 15px;
+  line-height: 1.8;
+  white-space: pre-line;
+}
+
+.tutorial-footer {
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.tutorial-footer button:last-child {
+  min-width: 90px;
+  border-color: rgba(112, 215, 210, 0.48);
+  background: rgba(112, 215, 210, 0.16);
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+
+@media (max-width: 520px) {
+  .tutorial-dialog {
+    padding: 22px 20px;
+  }
+}
+
+@media (max-width: 960px) {
+  #ui-container {
+    width: calc(100vw - 24px);
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  #performance-controls {
+    flex-wrap: wrap;
+    justify-content: center;
+    white-space: normal;
+  }
+}

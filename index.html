@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ResoHand - 聲影共鳴</title>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.6.0/p5.min.js"></script>
+  <script src="https://unpkg.com/ml5@1/dist/ml5.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+  <link rel="stylesheet" type="text/css" href="style.css?v=4">
+</head>
+
+<body>
+  <div id="ui-container">
+    <div id="performance-controls" class="ui-group">
+      <label for="key-select">調性:</label>
+      <select id="key-select" onchange="changeKey(this.value)">
+        <option value="C">C 大調</option>
+        <option value="C#">C# / Db 大調</option>
+        <option value="D">D 大調</option>
+        <option value="Eb">Eb 大調</option>
+        <option value="E">E 大調</option>
+        <option value="F">F 大調</option>
+        <option value="F#">F# / Gb 大調</option>
+        <option value="G">G 大調</option>
+        <option value="Ab">Ab 大調</option>
+        <option value="A">A 大調</option>
+        <option value="Bb">Bb 大調</option>
+        <option value="B">B 大調</option>
+      </select>
+      <label for="instrument-select">音色:</label>
+      <select id="instrument-select" onchange="changeInstrument(this.value)">
+        <option value="synth">合成器</option>
+        <option value="electric-piano">電鋼琴感</option>
+        <option value="pad">柔和 Pad</option>
+        <option value="bell">風琴感</option>
+      </select>
+      <label for="playback-mode-select">模式:</label>
+      <select id="playback-mode-select" onchange="changePlaybackMode(this.value)">
+        <option value="chord">和弦</option>
+        <option value="arpeggio">琶音</option>
+      </select>
+      <label id="bpm-label" for="bpm-input" hidden>BPM:</label>
+      <input id="bpm-input" type="number" min="30" max="240" step="1" value="120"
+        aria-label="琶音速度 BPM" title="BPM 控制琶音循環與音符速度；拍號輔助開啟時，和弦變更於小節邊界套用。使用滾輪或輸入 30–240"
+        onchange="changeBpm(this.value)" onwheel="adjustBpmFromWheel(event)" hidden>
+      <label id="meter-label" for="meter-select" hidden>拍號:</label>
+      <select id="meter-select" title="和弦待切換時，依每小節循環數在小節邊界套用"
+        onchange="changeArpeggioMeter(this.value)" hidden>
+        <option value="none">無</option>
+        <option value="1">1 拍</option>
+        <option value="2">2 拍</option>
+        <option value="3">3 拍</option>
+        <option value="4" selected>4 拍</option>
+        <option value="5plus">5 拍以上</option>
+      </select>
+      <input id="meter-count-input" type="number" min="5" step="1" value="5"
+        aria-label="每小節拍數" title="自訂每小節琶音循環數（5 以上）"
+        onchange="changeArpeggioMeterCount(this.value)" hidden>
+      <span id="meter-count-unit" hidden>拍/小節</span>
+      <div class="ui-group" aria-label="半音轉調">
+        <button type="button" title="降半音 (←)" aria-label="降半音" onclick="transposeKey(-1)">− 半音</button>
+        <button type="button" title="升半音 (→)" aria-label="升半音" onclick="transposeKey(1)">+ 半音</button>
+      </div>
+      <button id="end-performance-button" type="button" title="結束目前演奏並產生畫作"
+        onclick="finishPerformance()" hidden>結束演奏</button>
+    </div>
+
+    <div id="post-performance-controls" class="ui-group" hidden style="display: none;">
+      <button onclick="saveArtwork()">匯出聲浪畫作 (Save PNG)</button>
+      <button title="結束畫作後開始下一段" onclick="startNextPerformance()">新一段演奏</button>
+    </div>
+
+    <button id="canvas-record-button" type="button" onclick="toggleCanvasRecording()"
+      aria-pressed="false">錄製畫布</button>
+    <span id="canvas-recording-status" role="status" aria-live="polite"></span>
+    <button id="tutorial-trigger" class="tutorial-trigger" type="button" onclick="openTutorial()">
+      操作教學
+    </button>
+  </div>
+
+  <div id="tutorial-overlay" class="tutorial-overlay" role="presentation" hidden>
+    <section class="tutorial-dialog" role="dialog" aria-modal="true" aria-labelledby="tutorial-step-title"
+      aria-describedby="tutorial-step-body">
+      <header class="tutorial-header">
+        <span>ResoHand 操作指南</span>
+        <button id="tutorial-close" type="button" class="tutorial-close" onclick="closeTutorial()"
+          aria-label="關閉教學">略過</button>
+      </header>
+      <div class="tutorial-progress">
+        <span id="tutorial-step-counter">1 / 5</span>
+        <div class="tutorial-progress-track">
+          <div id="tutorial-progress-fill" class="tutorial-progress-fill"></div>
+        </div>
+      </div>
+      <h2 id="tutorial-step-title"></h2>
+      <p id="tutorial-step-body"></p>
+      <footer class="tutorial-footer">
+        <button id="tutorial-previous" type="button" onclick="moveTutorialStep(-1)">上一步</button>
+        <button id="tutorial-next" type="button" onclick="advanceTutorial()">下一步</button>
+      </footer>
+    </section>
+  </div>
+
+  <script src="sketch.js"></script>
+</body>
+
+</html>
